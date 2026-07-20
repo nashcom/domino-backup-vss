@@ -1,0 +1,17 @@
+# cleanup.txt
+#
+# Removes any leftover VSS shadow copy for the Domino data volume --
+# for recovering after an interrupted/hung backup run left a snapshot
+# (and possibly its exposed mount point) behind. DELETE SHADOWS on a
+# volume with no shadow copies is a no-op, not an error, so this is
+# safe to run even when there's nothing to clean up.
+
+set verbose on
+
+unexpose c:\backup_mount
+
+delete shadows volume d:
+
+list shadows all
+
+exit

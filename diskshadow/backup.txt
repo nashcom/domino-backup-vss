@@ -1,0 +1,23 @@
+set verbose on
+
+set metadata backup_meta.cab
+
+set context persistent
+
+begin backup
+
+add volume %DOMINO_VOLUME% alias domino_vol
+
+create
+
+expose %domino_vol% c:\backup_mount
+
+exec mybackup.cmd
+
+unexpose c:\backup_mount
+
+end backup
+
+delete shadows volume %DOMINO_VOLUME%
+
+exit
