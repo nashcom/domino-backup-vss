@@ -18,9 +18,9 @@ OBJS     = vssbackup.obj
 CC       = cl.exe
 LINK     = link.exe
 
-CFLAGS   = /nologo /std:c++20 /EHsc /W4 /WX /Zi /O2 /DUNICODE /D_UNICODE /D_CRT_SECURE_NO_WARNINGS
+CFLAGS   = /nologo /std:c++20 /EHsc /W4 /WX /Zi /FS /O2 /DUNICODE /D_UNICODE /D_CRT_SECURE_NO_WARNINGS
 LIBS     = ole32.lib oleaut32.lib vssapi.lib advapi32.lib
-LDFLAGS  = /nologo /SUBSYSTEM:CONSOLE /MACHINE:X64 /DEBUG
+LDFLAGS  = /nologo /SUBSYSTEM:CONSOLE /MACHINE:X64 /DEBUG /OPT:REF /OPT:ICF
 
 $(TARGET): $(OBJS)
 	$(LINK) $(LDFLAGS) /OUT:$(TARGET) $(OBJS) $(LIBS)
