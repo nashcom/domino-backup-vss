@@ -11,7 +11,7 @@ jobs:
       matrix:
         dir: [vssbackup, vsswriter]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: ilammy/msvc-dev-cmd@v1
         with:
@@ -22,7 +22,28 @@ jobs:
         run: nmake /f mswin64.mak
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ matrix.dir }}
           path: ${{ matrix.dir }}/${{ matrix.dir }}.exe
+
+  release:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          path: artifacts
+
+      - name: Publish latest release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: latest
+          name: Latest build
+          make_latest: true
+          files: |
+            artifacts/vssbackup/vssbackup.exe
+            artifacts/vsswriter/vsswriter.exe
